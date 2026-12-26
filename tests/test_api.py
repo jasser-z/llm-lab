@@ -31,7 +31,10 @@ def test_health():
 
 def test_page_accueil():
     r = client.get("/")
-    assert r.status_code == 200 and "LLM Lab" in r.text
+    assert r.status_code == 200 and "Assistant de" in r.text
+    assert "<title>Assistant de Jasser</title>" in r.text
+    for field in ("fil", "saisie", "question", "envoyer", "code", "etat"):
+        assert f'id="{field}"' in r.text
 
 
 def test_refuse_sans_code():
